@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregador de Datos: SGE + Padrón</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f6f8; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; margin-bottom: 20px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; color: #34495e; }
+        input[type="file"] { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background-color: #27ae60; color: white; border: none; padding: 12px 20px; font-size: 16px; border-radius: 4px; cursor: pointer; width: 100%; }
+        button:hover { background-color: #219150; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Cargar Listados para Integración</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="archivo_sge">Lista descargada del SGE (.xlsx, .csv):</label>
+                <input type="file" id="archivo_sge" name="archivo_sge" required>
+            </div>
+
+            <div class="form-group">
+                <label for="archivo_padron">Lista descargada del PADRÓN (.xlsx, .csv):</label>
+                <input type="file" id="archivo_padron" name="archivo_padron" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nombre_archivo">Nombre para el archivo de salida (Opcional):</label>
+                <input type="text" id="nombre_archivo" name="nombre_archivo" placeholder="ej: cruce_noviembre_2026" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+            </div>
+
+            <button type="submit">Procesar y Unir Datos con Pandas</button>
+        </form>
+    </div>
+</body>
+</html>
